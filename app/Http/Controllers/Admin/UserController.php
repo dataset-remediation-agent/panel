@@ -140,8 +140,9 @@ class UserController extends Controller
         // Handle single user requests.
         if ($request->query('user_id')) {
             $user = User::query()->findOrFail($request->input('user_id'));
+            // Keep the legacy response key for existing Gravatar consumers.
             // @phpstan-ignore-next-line property.notFound
-            $user->md5 = md5(strtolower($user->email));
+            $user->md5 = hash('sha256', strtolower($user->email));
 
             return $user;
         }
