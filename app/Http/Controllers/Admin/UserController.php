@@ -148,7 +148,7 @@ class UserController extends Controller
 
         return $users->map(function ($item) {
             // @phpstan-ignore-next-line property.notFound
-            $item->md5 = md5(strtolower($item->email));
+            $item->md5 = hash('sha256', strtolower(trim($item->email)));
 
             return $item;
         });
