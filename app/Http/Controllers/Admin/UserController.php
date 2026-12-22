@@ -141,7 +141,7 @@ class UserController extends Controller
         if ($request->query('user_id')) {
             $user = User::query()->findOrFail($request->input('user_id'));
             // @phpstan-ignore-next-line property.notFound
-            $user->md5 = md5(strtolower($user->email));
+            $user->md5 = hash('sha256', strtolower(trim($user->email)));
 
             return $user;
         }
